@@ -376,7 +376,11 @@ function abrir(col, id, pre) {
   if (col === 'campanas') html += `<div class="calza" id="cam-sum"></div><div><h2 style="font-size:19px">Pagos registrados</h2><div class="movs" id="movs" style="margin-top:10px"></div>
     <div class="pair" style="margin-top:12px"><div class="f"><label for="m-tipo">Movimiento</label><select id="m-tipo"><option value="cobro">La marca me pagó</option><option value="pago">Le pagué al creador</option></select></div>
     <div class="f"><label for="m-monto">Monto</label><input id="m-monto" inputmode="numeric" data-money placeholder="$"></div></div>
-    <div class="pair" style="margin-top:12px"><div class="f"><label for="m-fecha">Fecha</label><input id="m-fecha" type="date" value="${today()}"></div><div class="f" style="align-self:end"><button class="btn" type="button" id="m-add">Agregar pago</button></div></div></div>`;
+    <div class="pair" style="margin-top:12px"><div class="f"><label for="m-fecha">Fecha</label><input id="m-fecha" type="date" value="${today()}"></div><div class="f" style="align-self:end"><button class="btn" type="button" id="m-add">Agregar pago</button></div></div></div>
+    <div class="calza"><h2 style="font-size:19px">Mensaje para la marca</h2>
+    <div class="f" style="margin-top:12px"><label for="msg-tpl">Tipo de mensaje</label><select id="msg-tpl"><option value="opciones">El presupuesto no alcanza: dar opciones</option><option value="directo">El presupuesto no alcanza: directo con el precio</option><option value="simple">Propuesta normal</option></select></div>
+    <div class="f" style="margin-top:12px"><label for="msg-txt">Mensaje (puedes editarlo antes de copiar)</label><textarea id="msg-txt" style="min-height:240px"></textarea></div>
+    <div class="bar" style="margin:12px 0 0"><button class="btn btn--acc" type="button" id="msg-copy">Copiar mensaje</button><a class="btn" id="msg-wa" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a><span class="small mut" id="msg-ok" role="status"></span></div></div>`;
   if (row && col !== 'campanas') {
     const otra = col === 'marcas' ? 'creadores' : 'marcas', lista = calzan(row, otra);
     html += `<div class="calza"><h2 style="font-size:19px">${col === 'marcas' ? 'Creadores que calzan' : 'Marcas que calzan'}</h2>${lista.length ? `<ul>${lista.slice(0, 8).map(({ y, n }) => `<li><span><b style="font-weight:600">${esc(y.nombre)}</b> <span class="mut small">${n} nicho${n > 1 ? 's' : ''} en común${y.seguidores ? ' · ' + esc(y.seguidores) : ''}</span></span><button class="btn" type="button" data-match="${esc(y.id)}">Armar campaña</button></li>`).join('')}</ul>` : `<p class="mut small" style="margin:8px 0 0">Ninguno todavía. Marca sus nichos para que aparezcan.</p>`}</div>`;
@@ -384,7 +388,13 @@ function abrir(col, id, pre) {
   dlgB.innerHTML = html;
   const wa = waLink(v.fono);
   $('#dlg-foot').innerHTML = `${row ? '<button class="btn btn--danger" type="button" id="del">Borrar</button>' : ''}${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Abrir WhatsApp</a>` : ''}<button class="btn" type="button" data-close>Cancelar</button><button class="btn btn--acc" type="submit" id="ok">Guardar</button>`;
-  if (col === 'campanas') { pintarMovs(); resumenCam(); $('#m-add').addEventListener('click', addMov); }
+  if (col === 'campanas') {
+    pintarMovs(); resumenCam(); $('#m-add').addEventListener('click', addMov);
+    ED.msgDirty = false; pintarMsg();
+    $('#msg-tpl').addEventListener('change', () => { ED.msgDirty = false; pintarMsg(); });
+    $('#msg-txt').addEventListener('input', () => { ED.msgDirty = true; linkMsg(); });
+    $('#msg-copy').addEventListener('click', async () => { const ok = $('#msg-ok'); try { await navigator.clipboard.writeText($('#msg-txt').value); ok.textContent = 'Copiado. Pégalo en WhatsApp.'; } catch { $('#msg-txt').select(); ok.textContent = 'Selecciónalo y cópialo a mano.'; } });
+  }
   for (const b of $$('[data-match]', dlgB)) b.addEventListener('click', () => { const other = b.dataset.match; dlg.close(); abrir('campanas', null, col === 'marcas' ? { marcaId: id, creadorId: other, tarifa: byId('creadores', other)?.tarifa || 0 } : { creadorId: id, marcaId: other, tarifa: row.tarifa || 0 }); });
   $('#del')?.addEventListener('click', () => confirmarBorrar(col, id));
   if (!dlg.open) dlg.showModal();
@@ -403,6 +413,41 @@ function resumenCam() {
   const k = cuentas({ ...leer(), movs: ED.movs });
   $('#cam-sum').innerHTML = `<div class="money" style="margin:0"><span>La marca paga en total</span><span class="num">${money(k.total)}</span><span>El creador recibe</span><span class="num">${money(k.tarifa)}${k.inter ? '' : ' <span class="mut small">(se lo paga la marca)</span>'}</span>${k.inter ? '' : `<span>La marca te paga a ti</span><span class="num">${money(k.aCobrar)}</span>`}<span><b style="font-weight:600">Tu comisión</b></span><span class="num"><b style="font-weight:600">${money(k.com)}</b></span><span>Te debe la marca</span><span class="num">${money(k.debeMarca)}</span>${k.inter ? `<span>Le debes al creador</span><span class="num">${money(k.debesCreador)}</span>` : ''}</div>`;
 }
+function mensajeMarca(tpl) {
+  const d = leer(), k = cuentas({ ...d, movs: ED.movs });
+  const m = byId('marcas', d.marcaId) || {}, c = byId('creadores', d.creadorId) || {};
+  const nom = String(m.contacto || '').trim().split(/\s+/)[0] || '[nombre]';
+  const marca = m.nombre || '[marca]', cr = handle(c.ig) || c.nombre || '[@creador]';
+  const que = d.titulo || '[qué se publica]', nicho = (c.nichos || []).join(' y ').toLowerCase() || '[nicho]';
+  const seg = c.seguidores ? c.seguidores + ' seguidores' : '[X] seguidores', total = money(k.total);
+  const pres = m.presupuesto ? `el presupuesto que marcaste (${m.presupuesto})` : 'el presupuesto que marcaste';
+  const alt = S.creadores.filter((y) => y.id !== c.id && y.estado !== 'Pausado' && y.tarifa > 0 && (y.nichos || []).some((n) => (m.nichos || []).includes(n))).sort((a, b) => a.tarifa - b.tarifa)[0];
+  const altTxt = alt ? `${handle(alt.ig) || alt.nombre}, creador de ${(alt.nichos || []).join(' y ').toLowerCase()}${alt.seguidores ? ' con ' + alt.seguidores + ' seguidores reales' : ''}: ${money(Math.round(alt.tarifa * (1 + k.pct / 100)))} en total` : '[@creador2], creador de [nicho] con [X] seguidores reales: $[monto] en total, dentro de tu presupuesto';
+  if (tpl === 'opciones') return `Hola ${nom}! Te cuento cómo vamos con la campaña de ${marca} 🙌
+
+Hablé con ${cr}, que calza perfecto con lo que buscan. Su tarifa por ${que} es más alta que ${pres}, así que te dejo 3 opciones:
+
+1️⃣ ${cr} con todo el paquete: ${total} en total
+2️⃣ ${cr} con un formato más corto ([formato]): $[monto] en total
+3️⃣ ${altTxt}
+
+Todos los montos ya incluyen nuestra gestión y el reporte final. ¿Cuál te tinca más?`;
+  if (tpl === 'directo') return `Hola ${nom}! Encontré a ${cr} para ${marca}: tiene ${seg} en ${nicho} y su contenido calza muy bien con ustedes.
+
+Por ${que} el total es ${total}, incluida nuestra gestión y el reporte final. Sé que es más que ${pres}. Si prefieren mantenerse en ese rango, te propongo un creador más chico del mismo nicho o un formato más corto con ${cr}.
+
+¿Qué prefieres?`;
+  return `Hola ${nom}! Tengo un creador para ${marca} 🙌
+
+${cr}: ${seg} en ${nicho}. Por ${que} el total es ${total}, incluida nuestra gestión y el reporte final con los resultados.
+
+Si te parece, lo confirmo y coordinamos fechas. ¿Le damos?`;
+}
+function linkMsg() {
+  const m = byId('marcas', $('#f-marcaId', dlgB)?.value) || {}, wa = waLink(m.fono), a = $('#msg-wa');
+  a.hidden = !wa; if (wa) a.href = wa + '?text=' + encodeURIComponent($('#msg-txt').value);
+}
+function pintarMsg() { if (!$('#msg-txt')) return; if (!ED.msgDirty) $('#msg-txt').value = mensajeMarca($('#msg-tpl').value); linkMsg(); }
 function pintarMovs() {
   const el = $('#movs');
   el.innerHTML = ED.movs.length ? ED.movs.map((m, i) => `<div class="mov"><span>${m.tipo === 'cobro' ? 'La marca me pagó' : 'Le pagué al creador'} <span class="mut small">${esc(fdate(m.fecha))}</span></span><span class="num">${money(m.monto)}</span><button class="btn btn--danger" type="button" data-rm="${i}" aria-label="Quitar este pago">Quitar</button></div>`).join('') : '<p class="mut small" style="margin:0">Sin pagos todavía.</p>';
@@ -429,8 +474,8 @@ function confirmarBorrar(col, id) {
   $('#si').addEventListener('click', async () => { await borrar(col, id); dlg.close(); });
 }
 dlg.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) dlg.close(); });
-dlg.addEventListener('input', (e) => { if (e.target.matches('[data-money]')) { const n = toInt(e.target.value); e.target.value = n ? n.toLocaleString('es-CL') : ''; } if (ED?.col === 'campanas' && $('#cam-sum')) resumenCam(); });
-dlg.addEventListener('change', () => { if (ED?.col === 'campanas' && $('#cam-sum')) resumenCam(); });
+dlg.addEventListener('input', (e) => { if (e.target.matches('[data-money]')) { const n = toInt(e.target.value); e.target.value = n ? n.toLocaleString('es-CL') : ''; } if (ED?.col === 'campanas' && $('#cam-sum')) { resumenCam(); if (!e.target.closest('#msg-txt')) pintarMsg(); } });
+dlg.addEventListener('change', (e) => { if (ED?.col === 'campanas' && $('#cam-sum')) { resumenCam(); if (!e.target.closest('#msg-tpl')) pintarMsg(); } });
 document.addEventListener('click', (e) => {
   const ed = e.target.closest('[data-edit]'); if (ed) { abrir(ed.dataset.edit, ed.dataset.id); return; }
   const nw = e.target.closest('[data-new]'); if (nw) { abrir(nw.dataset.new); return; }
@@ -450,7 +495,7 @@ function pegar() {
       dlg.close(); abrir('marcas', null, { nombre: kv['marca'], contacto: kv['contacto'], email: kv['email'], ig: handle(kv['instagram']), nichos: nichosDe(kv['nicho']), objetivo: kv['objetivo'], tipo: kv['tipo de creador'], presupuesto: kv['presupuesto'], notas: kv['mensaje'] });
     } else if ('nombre' in kv && ('instagram' in kv || 'seguidores' in kv)) {
       const seg = SEG.find((s) => s === String(kv['seguidores'] || '').toLowerCase()) || '';
-      dlg.close(); abrir('creadores', null, { nombre: kv['nombre'], ig: handle(kv['instagram']), tt: handle(kv['tiktok']), comuna: kv['comuna o ciudad'], nichos: nichosDe(kv['nicho']), seguidores: seg, notas: kv['sobre mi contenido'] });
+      dlg.close(); abrir('creadores', null, { nombre: kv['nombre'], ig: handle(kv['instagram']), tt: handle(kv['tiktok']), comuna: kv['comuna o ciudad'], nichos: nichosDe(kv['nicho']), seguidores: seg, tarifa: toInt(kv['tarifa por publicación']), notas: kv['sobre mi contenido'] });
     } else $('#p-err').hidden = false;
   });
   if (!dlg.open) dlg.showModal();

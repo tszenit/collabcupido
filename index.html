@@ -328,6 +328,7 @@
                 <div class="field"><label for="c-comuna">Comuna o ciudad</label><input id="c-comuna" type="text" autocomplete="address-level2" data-cre="comuna"></div>
               </div>
             </fieldset>
+            <div class="field"><label for="c-tarifa">Tarifa aproximada por publicación, en pesos</label><input id="c-tarifa" type="text" inputmode="numeric" autocomplete="off" data-cre="tarifa"></div>
             <div class="field"><label for="c-msg">Cuéntanos de tu contenido</label><textarea id="c-msg" rows="3" data-cre="msg"></textarea></div>
           </div>
           <div class="reg-col span-6 start-7">
@@ -479,14 +480,15 @@
   const handle = (h) => h ? '@' + h.replace(/^@+/, '').replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\/@?/i, '').replace(/\/.*$/, '') : '';
   const picked = (g) => $$(`[data-cgroup="${g}"] input:checked`, sec).map((i) => i.value);
   const list = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a.at(-1);
+  const tarifa = () => parseInt(val('tarifa').replace(/\D/g, ''), 10) || 0;
   const brief = () => ['Hola CollabCupido, soy creador de contenido y quiero registrarme.', '',
     'Nombre: ' + (val('nombre') || '-'), 'Instagram: ' + (handle(val('ig')) || '-'), 'TikTok: ' + (handle(val('tt')) || '-'),
     'Comuna o ciudad: ' + (val('comuna') || '-'), 'Nicho: ' + (list(picked('nichos')) || '-'),
-    'Seguidores: ' + (picked('seguidores')[0] || '-'), 'Sobre mi contenido: ' + (val('msg') || '-')].join('\n');
+    'Seguidores: ' + (picked('seguidores')[0] || '-'), 'Tarifa por publicación: ' + (tarifa() ? '$' + tarifa().toLocaleString('es-CL') : '-'), 'Sobre mi contenido: ' + (val('msg') || '-')].join('\n');
   function update() {
     const ig = handle(val('ig')), n = picked('nichos'), f = picked('seguidores')[0];
     let t = 'Escribe tu Instagram y marca tu nicho: así te van a ver las marcas.';
-    if (ig || n.length) t = `${ig || 'Tu cuenta'}${n.length ? ', creador de ' + list(n) : ''}${f ? ', ' + f + ' seguidores' : ''}${val('comuna') ? ', en ' + val('comuna') : ''}.`;
+    if (ig || n.length) t = `${ig || 'Tu cuenta'}${n.length ? ', creador de ' + list(n) : ''}${f ? ', ' + f + ' seguidores' : ''}${val('comuna') ? ', en ' + val('comuna') : ''}${tarifa() ? ', desde $' + tarifa().toLocaleString('es-CL') + ' por publicación' : ''}.`;
     out.textContent = t;
     const need = { nombre: !!val('nombre'), ig: !!ig, nichos: n.length > 0 };
     for (const li of $$('[data-cre-need]', card)) li.dataset.ok = need[li.dataset.creNeed];
@@ -495,7 +497,7 @@
     if (need.nichos) $('#c-nicho-err').hidden = true;
     send.href = 'https://wa.me/56974345004?text=' + encodeURIComponent(brief());
   }
-  sec.addEventListener('input', update); sec.addEventListener('change', update);
+  sec.addEventListener('input', (e) => { if (e.target.id === 'c-tarifa') { const n = tarifa(); e.target.value = n ? n.toLocaleString('es-CL') : ''; } update(); }); sec.addEventListener('change', update);
   send.addEventListener('click', (e) => {
     update(); let bad = 0, first = null;
     for (const k of ['nombre', 'ig']) {
