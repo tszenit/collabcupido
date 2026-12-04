@@ -209,7 +209,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>¿Tengo que firmar algo?</h3><p>Una cotización con la tarifa del creador, nuestra comisión y las fechas. Sin ella no parte nada.</p></div>
           <div class="faq__item"><h3>¿Trabajan fuera de Santiago?</h3><p>Partimos en Santiago. Si vendes online a todo Chile, buscamos creadores de otras regiones.</p></div>
-          <div class="faq__item"><h3>Soy creador, ¿cómo postulo?</h3><p>Escríbenos por mensaje directo en Instagram con tu cuenta y tu nicho. Postular no te cuesta nada. <a class="link" href="https://ig.me/m/collabcupido" target="_blank" rel="noopener">Postular como creador</a></p></div>
+          <div class="faq__item"><h3>Soy creador, ¿cómo postulo?</h3><p>Escríbenos por WhatsApp con tu cuenta y tu nicho. Postular no te cuesta nada. <a class="link" href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20soy%20creador%20de%20contenido%20y%20quiero%20postular." target="_blank" rel="noopener">Postular como creador</a></p></div>
         </div>
       </div>
     </div>
@@ -220,7 +220,7 @@
       <div class="group">
         <div class="section-head">
           <h2 id="registro-h">Registra tu marca</h2>
-          <p>Con esto te armamos una propuesta de creadores. Te respondemos por Instagram.</p>
+          <p>Con esto te armamos una propuesta de creadores por WhatsApp.</p>
         </div>
         <div class="grid grid--top">
           <div class="reg-col span-6">
@@ -288,11 +288,11 @@
               <label class="pick"><input type="radio" name="presupuesto" value="aún no lo sé">Aún no lo sé</label>
             </div>
           </fieldset>
-          <!-- copies the brief to the clipboard and opens a DM to @collabcupido on Instagram; email sends the same brief -->
+          <!-- opens WhatsApp (+56 9 7434 5004) with every answer written in the message -->
           <div class="stack-4" id="registro-send">
-            <div class="btn-row"><a class="btn btn--primary" href="https://ig.me/m/collabcupido" target="_blank" rel="noopener" data-reg-send>Registrar mi marca</a></div>
+            <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/56974345004" target="_blank" rel="noopener" data-reg-send>Registrar mi marca</a></div>
             <p class="form__status t-small" role="status" data-reg-status></p>
-            <p class="t-small">Copiamos tus respuestas y se abre nuestro chat de Instagram: solo pégalas y envía. ¿Prefieres correo? <a class="link" href="mailto:contacto@collabcupido.cl" data-reg-mail>Envíalo por email</a></p>
+            <p class="t-small">Se abre WhatsApp con tus respuestas escritas. ¿Prefieres correo? <a class="link" href="mailto:contacto@collabcupido.cl" data-reg-mail>Envíalo por email</a></p>
           </div>
         </div>
         <aside class="match span-6 start-7" data-ready="false" aria-label="Tu búsqueda">
@@ -316,7 +316,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Tu próxima campaña parte con un registro</h2>
-        <p>Dos minutos de formulario y te respondemos por Instagram con creadores para tu marca.</p>
+        <p>Dos minutos de formulario y te escribimos por WhatsApp con creadores para tu marca.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#registro">Registrar mi marca<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -327,8 +327,8 @@
           <p class="footer__lede">Agencia de influencers para marcas en Santiago.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Agencia</h3><ul><li><a href="#como-funciona">Pasos</a></li><li><a href="#nichos">Nichos</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Creadores</h3><ul><li><a href="https://ig.me/m/collabcupido" target="_blank" rel="noopener">Postular</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="mailto:contacto@collabcupido.cl">contacto@collabcupido.cl</a></li><li><a href="https://www.instagram.com/collabcupido" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Creadores</h3><ul><li><a href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20soy%20creador%20de%20contenido%20y%20quiero%20postular." target="_blank" rel="noopener">Postular</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20quiero%20informaci%C3%B3n%20para%20mi%20marca." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/collabcupido" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 CollabCupido. El contenido pagado se publica identificado como publicidad.</span>
@@ -342,7 +342,7 @@
   <a class="btn btn--primary" href="#registro">Registrar mi marca</a>
 </nav>
 
-<!-- the live match card and the brief: reads the fields, writes one sentence, copies the message for the Instagram DM -->
+<!-- the live match card and the WhatsApp brief: reads the fields, writes one sentence, fills the message -->
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -373,6 +373,7 @@
     const need = { marca: !!val('marca'), email: okEmail(val('email')), nichos: n.length > 0 };
     for (const li of $$('[data-match-need]', card)) li.dataset.ok = need[li.dataset.matchNeed];
     card.dataset.ready = String(need.marca && need.email && need.nichos);
+    send.href = 'https://wa.me/56974345004?text=' + encodeURIComponent(brief());
     const mail = $('[data-reg-mail]', sec);
     mail.href = 'mailto:contacto@collabcupido.cl?subject=' + encodeURIComponent('Registro de marca: ' + (val('marca') || '')) + '&body=' + encodeURIComponent(brief());
   }
@@ -388,8 +389,7 @@
     const nOk = picked('nichos').length > 0; $('#f-nicho-err').hidden = nOk; if (!nOk) { bad++; first ??= $('[data-group="nichos"] input'); }
     const status = $('[data-reg-status]', sec);
     if (bad) { e.preventDefault(); status.textContent = bad === 1 ? 'Falta 1 dato para enviar.' : `Faltan ${bad} datos para enviar.`; first.focus(); return; }
-    try { navigator.clipboard.writeText(brief()); status.textContent = 'Copiamos tu registro: pégalo en el chat de Instagram y envíalo.'; }
-    catch { status.textContent = 'Se abre Instagram: cuéntanos tu marca por mensaje directo.'; }
+    status.textContent = 'Abriendo WhatsApp con tu registro.';
   });
   update();
 })();
