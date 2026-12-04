@@ -87,6 +87,7 @@
     .match__mark { width: 56px; height: 56px; grid-row: span 2; }
     .match__text { font-size: var(--t-lead); }
     .match__list { display: none; }
+    .match--plain { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { .match__arrow { transform: none; } .pick, .match__arrow, .match__mark .hs { transition-property: opacity, background-color, border-color, stroke; } }
 </style>
@@ -108,7 +109,7 @@
       <div class="nav__item"><a class="nav__link" href="#como-funciona">Pasos</a></div>
       <div class="nav__item"><a class="nav__link" href="#nichos">Nichos</a></div>
       <div class="nav__item"><a class="nav__link" href="#precios">Precios</a></div>
-      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#creadores">Creadores</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#registro">Registrar mi marca</a>
@@ -209,7 +210,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>¿Tengo que firmar algo?</h3><p>Una cotización con la tarifa del creador, nuestra comisión y las fechas. Sin ella no parte nada.</p></div>
           <div class="faq__item"><h3>¿Trabajan fuera de Santiago?</h3><p>Partimos en Santiago. Si vendes online a todo Chile, buscamos creadores de otras regiones.</p></div>
-          <div class="faq__item"><h3>Soy creador, ¿cómo postulo?</h3><p>Escríbenos por WhatsApp con tu cuenta y tu nicho. Postular no te cuesta nada. <a class="link" href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20soy%20creador%20de%20contenido%20y%20quiero%20postular." target="_blank" rel="noopener">Postular como creador</a></p></div>
+          <div class="faq__item"><h3>Soy creador, ¿cómo postulo?</h3><p>Completa el registro de creadores más abajo. Postular no te cuesta nada. <a class="link" href="#creadores">Registrarme como creador</a></p></div>
         </div>
       </div>
     </div>
@@ -309,6 +310,78 @@
     </div>
   </section>
 
+  <section class="section g2 sign-up" id="creadores" aria-labelledby="creadores-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="creadores-h">Registro de creadores</h2>
+          <p>Si creas contenido en Instagram o TikTok, súmate a la red. Te escribimos cuando una marca de tu nicho busque a alguien como tú.</p>
+        </div>
+        <div class="grid grid--top">
+          <div class="reg-col span-6">
+            <fieldset class="reg-set">
+              <legend>Tus datos</legend>
+              <div class="reg-pair">
+                <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" type="text" autocomplete="name" required aria-describedby="c-nombre-err" data-cre="nombre"><p class="field__error" id="c-nombre-err" hidden>Escribe tu nombre.</p></div>
+                <div class="field"><label for="c-ig">Tu Instagram</label><input id="c-ig" type="text" autocomplete="off" required aria-describedby="c-ig-err" data-cre="ig"><p class="field__error" id="c-ig-err" hidden>Escribe tu usuario de Instagram.</p></div>
+                <div class="field"><label for="c-tt">Tu TikTok, si tienes</label><input id="c-tt" type="text" autocomplete="off" data-cre="tt"></div>
+                <div class="field"><label for="c-comuna">Comuna o ciudad</label><input id="c-comuna" type="text" autocomplete="address-level2" data-cre="comuna"></div>
+              </div>
+            </fieldset>
+            <div class="field"><label for="c-msg">Cuéntanos de tu contenido</label><textarea id="c-msg" rows="3" data-cre="msg"></textarea></div>
+          </div>
+          <div class="reg-col span-6 start-7">
+            <fieldset class="reg-set" data-cgroup="nichos" aria-describedby="c-nicho-err">
+              <legend>De qué haces contenido, puedes marcar varios</legend>
+              <div class="picks">
+                <label class="pick"><input type="checkbox" value="comida">Comida</label>
+                <label class="pick"><input type="checkbox" value="cafés y pastelería">Cafés</label>
+                <label class="pick"><input type="checkbox" value="moda">Moda</label>
+                <label class="pick"><input type="checkbox" value="belleza">Belleza</label>
+                <label class="pick"><input type="checkbox" value="deporte">Deporte</label>
+                <label class="pick"><input type="checkbox" value="hogar y deco">Hogar</label>
+                <label class="pick"><input type="checkbox" value="tecnología">Tecnología</label>
+                <label class="pick"><input type="checkbox" value="gaming">Gaming</label>
+                <label class="pick"><input type="checkbox" value="viajes">Viajes</label>
+                <label class="pick"><input type="checkbox" value="mascotas">Mascotas</label>
+                <label class="pick"><input type="checkbox" value="educación">Educación</label>
+                <label class="pick"><input type="checkbox" value="humor y lifestyle">Lifestyle</label>
+              </div>
+              <p class="field__error" id="c-nicho-err" hidden>Marca al menos un nicho.</p>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid--top">
+        <div class="reg-col span-6">
+          <fieldset class="reg-set" data-cgroup="seguidores">
+            <legend>Seguidores en tu cuenta principal</legend>
+            <div class="picks">
+              <label class="pick"><input type="radio" name="c-seg" value="menos de 3 mil">Menos de 3 mil</label>
+              <label class="pick"><input type="radio" name="c-seg" value="3 mil a 10 mil">3–10 mil</label>
+              <label class="pick"><input type="radio" name="c-seg" value="10 mil a 30 mil">10–30 mil</label>
+              <label class="pick"><input type="radio" name="c-seg" value="30 mil a 150 mil">30–150 mil</label>
+              <label class="pick"><input type="radio" name="c-seg" value="más de 150 mil">+150 mil</label>
+            </div>
+          </fieldset>
+          <div class="stack-4">
+            <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/56974345004" target="_blank" rel="noopener" data-cre-send>Registrarme como creador</a></div>
+            <p class="form__status t-small" role="status" data-cre-status></p>
+            <p class="t-small">Se abre WhatsApp con tus datos escritos. Al registrarte aceptas que mostremos tu perfil público a marcas de tu nicho. Registrarte no tiene costo.</p>
+          </div>
+        </div>
+        <aside class="match match--plain span-6 start-7" data-cre-card data-ready="false" aria-label="Tu ficha para las marcas">
+          <p class="t-label">Tu ficha para las marcas</p>
+          <p class="match__text" data-cre-text aria-live="polite">Escribe tu Instagram y marca tu nicho: así te van a ver las marcas.</p>
+          <ul class="match__list">
+            <li data-cre-need="nombre">Nombre</li>
+            <li data-cre-need="ig">Instagram</li>
+            <li data-cre-need="nichos">Al menos un nicho</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
@@ -327,7 +400,7 @@
           <p class="footer__lede">Agencia de influencers para marcas en Santiago.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Agencia</h3><ul><li><a href="#como-funciona">Pasos</a></li><li><a href="#nichos">Nichos</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Creadores</h3><ul><li><a href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20soy%20creador%20de%20contenido%20y%20quiero%20postular." target="_blank" rel="noopener">Postular</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Creadores</h3><ul><li><a href="#creadores">Registrarme</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20quiero%20informaci%C3%B3n%20para%20mi%20marca." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/collabcupido" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -373,6 +446,8 @@
     const need = { marca: !!val('marca'), email: okEmail(val('email')), nichos: n.length > 0 };
     for (const li of $$('[data-match-need]', card)) li.dataset.ok = need[li.dataset.matchNeed];
     card.dataset.ready = String(need.marca && need.email && need.nichos);
+    for (const k of ['marca', 'email']) { const f = $(`[data-reg="${k}"]`, sec); if (need[k]) { f.removeAttribute('aria-invalid'); $('#' + f.getAttribute('aria-describedby')).hidden = true; } }
+    if (need.nichos) $('#f-nicho-err').hidden = true;
     send.href = 'https://wa.me/56974345004?text=' + encodeURIComponent(brief());
     const mail = $('[data-reg-mail]', sec);
     mail.href = 'mailto:contacto@collabcupido.cl?subject=' + encodeURIComponent('Registro de marca: ' + (val('marca') || '')) + '&body=' + encodeURIComponent(brief());
@@ -390,6 +465,47 @@
     const status = $('[data-reg-status]', sec);
     if (bad) { e.preventDefault(); status.textContent = bad === 1 ? 'Falta 1 dato para enviar.' : `Faltan ${bad} datos para enviar.`; first.focus(); return; }
     status.textContent = 'Abriendo WhatsApp con tu registro.';
+  });
+  update();
+})();
+</script>
+<!-- creators: builds the profile card and the WhatsApp message -->
+<script>
+(() => {
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const sec = $('#creadores'); if (!sec) return;
+  const send = $('[data-cre-send]', sec), card = $('[data-cre-card]', sec), out = $('[data-cre-text]', sec);
+  const val = (k) => ($(`[data-cre="${k}"]`, sec)?.value || '').trim();
+  const handle = (h) => h ? '@' + h.replace(/^@+/, '').replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\/@?/i, '').replace(/\/.*$/, '') : '';
+  const picked = (g) => $$(`[data-cgroup="${g}"] input:checked`, sec).map((i) => i.value);
+  const list = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a.at(-1);
+  const brief = () => ['Hola CollabCupido, soy creador de contenido y quiero registrarme.', '',
+    'Nombre: ' + (val('nombre') || '-'), 'Instagram: ' + (handle(val('ig')) || '-'), 'TikTok: ' + (handle(val('tt')) || '-'),
+    'Comuna o ciudad: ' + (val('comuna') || '-'), 'Nicho: ' + (list(picked('nichos')) || '-'),
+    'Seguidores: ' + (picked('seguidores')[0] || '-'), 'Sobre mi contenido: ' + (val('msg') || '-')].join('\n');
+  function update() {
+    const ig = handle(val('ig')), n = picked('nichos'), f = picked('seguidores')[0];
+    let t = 'Escribe tu Instagram y marca tu nicho: así te van a ver las marcas.';
+    if (ig || n.length) t = `${ig || 'Tu cuenta'}${n.length ? ', creador de ' + list(n) : ''}${f ? ', ' + f + ' seguidores' : ''}${val('comuna') ? ', en ' + val('comuna') : ''}.`;
+    out.textContent = t;
+    const need = { nombre: !!val('nombre'), ig: !!ig, nichos: n.length > 0 };
+    for (const li of $$('[data-cre-need]', card)) li.dataset.ok = need[li.dataset.creNeed];
+    card.dataset.ready = String(need.nombre && need.ig && need.nichos);
+    for (const k of ['nombre', 'ig']) { const f = $(`[data-cre="${k}"]`, sec); if (need[k]) { f.removeAttribute('aria-invalid'); $('#' + f.id + '-err').hidden = true; } }
+    if (need.nichos) $('#c-nicho-err').hidden = true;
+    send.href = 'https://wa.me/56974345004?text=' + encodeURIComponent(brief());
+  }
+  sec.addEventListener('input', update); sec.addEventListener('change', update);
+  send.addEventListener('click', (e) => {
+    update(); let bad = 0, first = null;
+    for (const k of ['nombre', 'ig']) {
+      const f = $(`[data-cre="${k}"]`, sec), ok = !!val(k), err = $('#' + f.id + '-err');
+      f.setAttribute('aria-invalid', String(!ok)); err.hidden = ok; if (!ok) { bad++; first ??= f; }
+    }
+    const nOk = picked('nichos').length > 0; $('#c-nicho-err').hidden = nOk; if (!nOk) { bad++; first ??= $('[data-cgroup="nichos"] input'); }
+    const st = $('[data-cre-status]', sec);
+    if (bad) { e.preventDefault(); st.textContent = bad === 1 ? 'Falta 1 dato para enviar.' : `Faltan ${bad} datos para enviar.`; first.focus(); return; }
+    st.textContent = 'Abriendo WhatsApp con tu registro.';
   });
   update();
 })();
