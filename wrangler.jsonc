@@ -1,0 +1,11 @@
+{
+  // CollabCupido: the public site (static files in this folder) plus the private panel API (src/worker.js).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "collabcupido",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "PANEL", "class_name": "PanelStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PanelStore"] }],
+  "observability": { "enabled": true }
+}

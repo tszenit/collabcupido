@@ -1,3 +1,12 @@
 .git
 .git/**
 README.md
+src
+src/**
+wrangler.jsonc
+package.json
+node_modules
+.wrangler
+.assetsignore
+.gitignore
+.dev.vars

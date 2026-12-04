@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Panel CollabCupido</title>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo diaria, clara y tranquila, para un dueño de agencia que anota y cobra.
+   IDEA: el libro de caja de una agencia: quién está, quién calza con quién, y quién le debe a quién.
+   PICTURE: arriba, la plata (por cobrar, por pagar, tu comisión) en cifras grandes; abajo, las fichas.
+   COLOUR and TYPE: crema cálido, tinta casi negra y el coral del logo; Host Grotesk, la letra de la web.
+   LAYOUT: pestañas arriba, un ancho máximo de 1180px, fichas en grilla que se apilan en el celular. */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f4,#191416);--card:light-dark(#fff,#241e20);--soft:light-dark(#fbe9e3,#31272a);--ink:light-dark(#231c1f,#f6eeeb);--mut:light-dark(#655c5e,#b8adab);--line:light-dark(#eadbd6,#3d3336);--acc:light-dark(#c8264a,#ff6b86);--acc-ink:light-dark(#fff7f4,#231c1f);--ok:light-dark(#1d7148,#63d6a0);--warn:light-dark(#8c4f00,#f2b866)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1180px;margin:0 auto;padding:20px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tab{flex:none;border:0;background:none;padding:10px 14px;border-radius:999px;cursor:pointer;color:var(--mut);font-weight:500;white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible,.btn:focus-visible,.card:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{max-width:1180px;margin:12px auto 0;padding:0 max(4vw,16px)}
+.note p{margin:0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4vw,42px)}h2{font-size:22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.bar input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn--acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn--ghost{background:none}
+.btn--danger{color:var(--acc);border-color:transparent;background:none}
+.mut{color:var(--mut)}.small{font-size:14px}
+</style>
+<header class="top">
+  <div class="brand"><svg viewBox="-3 -3 30 30" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g><g stroke="#c8264a" stroke-width="1.7" stroke-linecap="round"><path d="M-1 22 L23.4 2.4"/><path d="M0.2 21 L-0.2 23.1 M0.2 21 L-1.9 20.9 M1.6 19.9 L1.2 22 M1.6 19.9 L-0.5 19.8"/></g><polygon points="25,1 23.6,4.1 21.7,1.7" fill="#c8264a"/></svg>Panel CollabCupido</div>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" id="t-resumen" aria-controls="v-resumen" aria-selected="true">Resumen</button>
+    <button class="tab" role="tab" id="t-campanas" aria-controls="v-campanas" aria-selected="false">Campañas</button>
+    <button class="tab" role="tab" id="t-marcas" aria-controls="v-marcas" aria-selected="false">Marcas</button>
+    <button class="tab" role="tab" id="t-creadores" aria-controls="v-creadores" aria-selected="false">Creadores</button>
+    <button class="tab" role="tab" id="t-calc" aria-controls="v-calc" aria-selected="false">Calculadora</button>
+  </nav>
+  <button class="btn btn--ghost" type="button" id="salir" hidden>Cerrar sesión</button>
+</header>
+<style>
+.login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
+.login form{width:min(380px,100%);display:grid;gap:16px}
+.login h1{font-size:32px}
+</style>
+<div class="login" id="login" hidden>
+  <form id="login-f" novalidate>
+    <svg viewBox="-3 -3 30 30" width="56" height="56" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g><g stroke="#c8264a" stroke-width="1.7" stroke-linecap="round"><path d="M-1 22 L23.4 2.4"/></g><polygon points="25,1 23.6,4.1 21.7,1.7" fill="#c8264a"/></svg>
+    <h1>Panel CollabCupido</h1>
+    <input type="text" name="usuario" autocomplete="username" value="collabcupido" hidden>
+    <div class="f"><label for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="login-err" role="alert" hidden></p>
+    <button class="btn btn--acc" type="submit" style="justify-content:center">Entrar</button>
+  </form>
+</div>
+<div class="note" id="note" hidden><p id="note-p"></p></div>
+
+<main>
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin:24px 0 32px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.kpi b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:6px;white-space:nowrap}
+.kpi--acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.kpi--acc .mut{color:inherit;opacity:.85}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rows{list-style:none;margin:14px 0 0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rows li button{all:unset;cursor:pointer;flex:1}.rows li button:focus-visible{outline:2px solid var(--acc)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mut)}
+</style>
+<section id="v-resumen" role="tabpanel" aria-labelledby="t-resumen">
+  <h1>Cómo va la plata</h1>
+  <p class="mut" style="margin:6px 0 0">Cuenta las campañas confirmadas, publicadas y cerradas. Las propuestas no suman.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="cols">
+    <div class="box"><h2>Pendientes de plata</h2><ul class="rows" id="pend"></ul></div>
+    <div class="box"><h2>Tu base</h2><ul class="rows" id="base"></ul>
+      <div class="bar" style="margin-bottom:0"><button class="btn btn--acc" data-paste>Pegar registro de WhatsApp</button><button class="btn" data-new="campanas">Nueva campaña</button></div></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:border-color .15s}
+@media (hover:hover){.card:hover{border-color:var(--ink)}}
+.card h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.badge{align-self:flex-start;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.badge--ok{color:var(--ok);border-color:currentColor}.badge--warn{color:var(--warn);border-color:currentColor}
+.money{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px;margin-top:4px}
+</style>
+<section id="v-campanas" role="tabpanel" aria-labelledby="t-campanas" hidden>
+  <h1>Campañas</h1>
+  <p class="mut" style="margin:6px 0 0">Cada match entre una marca y un creador, con lo que se cobra y lo que se paga.</p>
+  <div class="bar"><input type="search" placeholder="Buscar marca o creador" aria-label="Buscar campañas" data-q="campanas"><button class="btn btn--acc" data-new="campanas">Nueva campaña</button></div>
+  <div class="grid" id="l-campanas"></div>
+</section>
+<section id="v-marcas" role="tabpanel" aria-labelledby="t-marcas" hidden>
+  <h1>Marcas</h1>
+  <p class="mut" style="margin:6px 0 0">Ábrelas para ver qué creadores calzan con su nicho.</p>
+  <div class="bar"><input type="search" placeholder="Buscar por nombre o nicho" aria-label="Buscar marcas" data-q="marcas"><button class="btn" data-paste>Pegar de WhatsApp</button><button class="btn btn--acc" data-new="marcas">Nueva marca</button></div>
+  <div class="grid" id="l-marcas"></div>
+</section>
+<section id="v-creadores" role="tabpanel" aria-labelledby="t-creadores" hidden>
+  <h1>Creadores</h1>
+  <p class="mut" style="margin:6px 0 0">Tu red. Pega el mensaje que llega desde la web y se llena solo.</p>
+  <div class="bar"><input type="search" placeholder="Buscar por nombre, @ o nicho" aria-label="Buscar creadores" data-q="creadores"><button class="btn" data-paste>Pegar de WhatsApp</button><button class="btn btn--acc" data-new="creadores">Nuevo creador</button></div>
+  <div class="grid" id="l-creadores"></div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin-top:24px}
+.form{display:grid;gap:16px}
+.f label,.f legend{display:block;font-size:14px;font-weight:500;margin-bottom:6px;padding:0}
+.f input:not([type=checkbox]):not([type=radio]),.f select,.f textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.f textarea{min-height:88px;resize:vertical}
+fieldset.f{border:0;margin:0;padding:0;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:400;margin:0;font-size:15px}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.res .big{font-size:clamp(34px,4.4vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:4px 0 16px;white-space:nowrap}
+.res dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:0}
+.res dt{color:var(--mut)}.res dd{margin:0}
+.res .tip{margin:16px 0 0;font-size:14px;color:var(--mut)}
+</style>
+<section id="v-calc" role="tabpanel" aria-labelledby="t-calc" hidden>
+  <h1>Calculadora</h1>
+  <p class="mut" style="margin:6px 0 0">Cuánto paga la marca, cuánto recibe el creador y cuánto te queda a ti.</p>
+  <div class="calc">
+    <form class="form" id="calc" onsubmit="return false">
+      <fieldset class="f"><legend>Parto de</legend><div class="seg">
+        <label><input type="radio" name="base" value="tarifa" checked>La tarifa del creador</label>
+        <label><input type="radio" name="base" value="presupuesto">El presupuesto de la marca</label></div></fieldset>
+      <div class="f"><label for="c-monto" id="c-monto-l">Tarifa del creador</label><input id="c-monto" inputmode="numeric" value="200.000"></div>
+      <div class="f"><label for="c-pct">Tu comisión (%)</label><input id="c-pct" inputmode="decimal" value="20"></div>
+      <fieldset class="f"><legend>Cómo se paga</legend><div class="seg">
+        <label><input type="radio" name="modo" value="directo" checked>La marca paga directo al creador</label>
+        <label><input type="radio" name="modo" value="intermedio">Todo pasa por mí</label></div></fieldset>
+      <fieldset class="f"><legend>¿Emites boleta de honorarios a la marca?</legend><div class="seg">
+        <label><input type="radio" name="bol" value="no" checked>Todavía no</label>
+        <label><input type="radio" name="bol" value="si">Sí, con retención</label></div></fieldset>
+      <div class="f"><label for="c-ret">Retención de la boleta (%)</label><input id="c-ret" inputmode="decimal" value="15,25"></div>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="mut">Te queda a ti</div>
+      <div class="big num" id="r-tuyo">$0</div>
+      <dl id="r-dl"></dl>
+      <p class="tip" id="r-tip"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(680px,100vw - 24px);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgb(20 14 16 / .5)}
+@media (max-width:600px){dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
+.dlg{display:flex;flex-direction:column;max-height:inherit;height:100%}
+.dlg header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dlg .body{padding:20px 22px;overflow:auto;display:grid;gap:16px}
+.dlg footer{display:flex;flex-wrap:wrap;gap:10px;padding:16px 22px;border-top:1px solid var(--line);justify-content:flex-end}
+.dlg footer .btn--danger{margin-right:auto}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.calza{background:var(--soft);border-radius:16px;padding:16px}
+.calza ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.calza li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.movs{display:grid;gap:8px}
+.mov{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.err{color:var(--acc);font-size:14px;margin:4px 0 0}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-h"><form class="dlg" id="dlg-f" method="dialog" novalidate>
+  <header><h2 id="dlg-h"></h2><button class="btn btn--ghost" type="button" data-close aria-label="Cerrar">Cerrar</button></header>
+  <div class="body" id="dlg-b"></div>
+  <footer id="dlg-foot"></footer>
+</form></dialog>
+
+<script>
+{
+const NICHOS = ['Comida','Cafés','Moda','Belleza','Deporte','Hogar','Tecnología','Gaming','Viajes','Mascotas','Educación','Lifestyle','Barrio'];
+const NKEY = [['comida','Comida'],['caf','Cafés'],['pasteler','Cafés'],['moda','Moda'],['belleza','Belleza'],['deporte','Deporte'],['hogar','Hogar'],['deco','Hogar'],['tecnolog','Tecnología'],['gaming','Gaming'],['viaje','Viajes'],['mascota','Mascotas'],['educaci','Educación'],['lifestyle','Lifestyle'],['humor','Lifestyle'],['barrio','Barrio']];
+const SEG = ['menos de 3 mil','3 mil a 10 mil','10 mil a 30 mil','30 mil a 150 mil','más de 150 mil'];
+const SCHEMA = {
+  creadores: { one: 'creador', fields: [
+    { k:'nombre', l:'Nombre', t:'text', req:1 }, { k:'ig', l:'Instagram', t:'text', ph:'@usuario' }, { k:'tt', l:'TikTok', t:'text', ph:'@usuario' },
+    { k:'comuna', l:'Comuna o ciudad', t:'text' }, { k:'fono', l:'WhatsApp', t:'tel', ph:'+56 9' },
+    { k:'nichos', l:'Nichos', t:'chips' }, { k:'seguidores', l:'Seguidores', t:'select', o:['', ...SEG] },
+    { k:'tarifa', l:'Tarifa por publicación (referencial)', t:'money' },
+    { k:'estado', l:'Estado', t:'select', o:['Nuevo','Activo','Pausado'] }, { k:'notas', l:'Notas', t:'area' } ] },
+  marcas: { one: 'marca', fields: [
+    { k:'nombre', l:'Marca', t:'text', req:1 }, { k:'contacto', l:'Persona de contacto', t:'text' }, { k:'email', l:'Email', t:'email' },
+    { k:'fono', l:'WhatsApp', t:'tel', ph:'+56 9' }, { k:'ig', l:'Instagram', t:'text', ph:'@marca' },
+    { k:'nichos', l:'Nichos', t:'chips' }, { k:'objetivo', l:'Objetivo', t:'text' }, { k:'tipo', l:'Tipo de creador que busca', t:'text' },
+    { k:'presupuesto', l:'Presupuesto', t:'text' },
+    { k:'estado', l:'Estado', t:'select', o:['Nueva','En conversación','Cliente','Perdida'] }, { k:'notas', l:'Notas', t:'area' } ] },
+  campanas: { one: 'campaña', fields: [
+    { k:'marcaId', l:'Marca', t:'ref', ref:'marcas', req:1 }, { k:'creadorId', l:'Creador', t:'ref', ref:'creadores', req:1 },
+    { k:'titulo', l:'Qué se publica', t:'text', ph:'2 reels y 3 historias' }, { k:'fecha', l:'Fecha de publicación', t:'date' },
+    { k:'modo', l:'Cómo se paga', t:'select', o:['directo','intermedio'], ol:['La marca le paga directo al creador','Todo el pago pasa por mí'] },
+    { k:'tarifa', l:'Tarifa del creador', t:'money' }, { k:'pct', l:'Tu comisión (%)', t:'num' },
+    { k:'estado', l:'Estado', t:'select', o:['Propuesta','Confirmada','Publicada','Cerrada'] }, { k:'notas', l:'Notas', t:'area' } ] }
+};
+const S = { creadores: [], marcas: [], campanas: [] };
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const CLP = new Intl.NumberFormat('es-CL', { style:'currency', currency:'CLP', maximumFractionDigits:0 });
+const money = (n) => CLP.format(Math.round(n || 0));
+const toInt = (s) => parseInt(String(s ?? '').replace(/\D/g, ''), 10) || 0;
+const toNum = (s) => { const n = parseFloat(String(s ?? '').replace(',', '.').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+const handle = (h) => { h = String(h || '').trim(); if (!h) return ''; h = h.replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\/@?/i, '').replace(/[/?#].*$/, '').replace(/^@+/, ''); return h ? '@' + h : ''; };
+const waLink = (f) => { let d = String(f || '').replace(/\D/g, ''); if (!d) return ''; if (d.length === 9 && d[0] === '9') d = '56' + d; return 'https://wa.me/' + d; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fdate = (s) => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
+const byId = (col, id) => S[col].find((x) => x.id === id);
+const nichosDe = (txt) => { const t = String(txt || '').toLowerCase(), out = []; for (const [k, v] of NKEY) if (t.includes(k) && !out.includes(v)) out.push(v); return out; };
+let AJ = { pct: 20 };
+
+/* ---------- money per campaign ---------- */
+function cuentas(c) {
+  const tarifa = c.tarifa || 0, pct = c.pct ?? AJ.pct, com = Math.round(tarifa * pct / 100);
+  const inter = c.modo === 'intermedio';
+  const aCobrar = inter ? tarifa + com : com, aPagar = inter ? tarifa : 0;
+  const movs = c.movs || [];
+  const cobrado = movs.filter((m) => m.tipo === 'cobro').reduce((a, m) => a + (m.monto || 0), 0);
+  const pagado = movs.filter((m) => m.tipo === 'pago').reduce((a, m) => a + (m.monto || 0), 0);
+  const comCobrada = inter ? Math.max(0, Math.min(com, cobrado - tarifa)) : Math.min(com, cobrado);
+  return { tarifa, pct, com, total: tarifa + com, aCobrar, aPagar, cobrado, pagado, debeMarca: Math.max(0, aCobrar - cobrado), debesCreador: Math.max(0, aPagar - pagado), comCobrada, inter };
+}
+const activa = (c) => c.estado && c.estado !== 'Propuesta';
+
+/* ---------- storage: the panel API on collabcupido.cl (private, behind the password) ---------- */
+const note = (t) => { $('#note').hidden = !t; $('#note-p').textContent = t || ''; };
+const API = '/panel/api/';
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
+async function llamar(path, opt = {}) {
+  const r = await fetch(API + path, { credentials: 'same-origin', ...opt, headers: { 'x-panel': '1', ...(opt.body ? { 'content-type': 'application/json' } : {}), ...(opt.headers || {}) } });
+  if (r.status === 401 && path !== 'login') { pedirClave(); throw new Error('401'); }
+  if (!r.ok) { let m = 'Error ' + r.status; try { m = (await r.json()).error || m; } catch {} throw new Error(m); }
+  return r.json();
+}
+async function cargar() {
+  const timer = setTimeout(() => note('Está demorando en cargar. Revisa tu conexión.'), 10000);
+  try {
+    const d = await llamar('data');
+    S.creadores = d.creadores || []; S.marcas = d.marcas || []; S.campanas = d.campanas || [];
+    if (d.ajustes?.general) AJ = { ...AJ, ...d.ajustes.general };
+    note(''); $('#login').hidden = true; $('#salir').hidden = false; render();
+  } catch (e) { if (e.message !== '401') note('No se pudo cargar: ' + e.message); }
+  finally { clearTimeout(timer); }
+}
+async function guardar(col, id, data) {
+  const key = id || rid(), body = { ...data, actualizado: Date.now() };
+  try { await llamar(`doc/${col}/${key}`, { method: 'PUT', body: JSON.stringify(body) }); }
+  catch (e) { if (e.message !== '401') note('No se pudo guardar: ' + e.message); throw e; }
+  const arr = S[col], i = arr.findIndex((x) => x.id === key), row = { ...body, id: key };
+  if (i >= 0) arr[i] = row; else arr.push(row); render();
+}
+async function borrar(col, id) {
+  try { await llamar(`doc/${col}/${id}`, { method: 'DELETE' }); S[col] = S[col].filter((x) => x.id !== id); render(); }
+  catch (e) { if (e.message !== '401') note('No se pudo borrar: ' + e.message); }
+}
+function pedirClave() { $('#login').hidden = false; $('#salir').hidden = true; if (dlg.open) dlg.close(); setTimeout(() => $('#clave').focus(), 50); }
+$('#login-f').addEventListener('submit', async (e) => {
+  e.preventDefault(); const err = $('#login-err'); err.hidden = true;
+  const clave = $('#clave').value; if (!clave) { err.textContent = 'Escribe la clave.'; err.hidden = false; return; }
+  try { await llamar('login', { method: 'POST', body: JSON.stringify({ clave }) }); $('#clave').value = ''; await cargar(); }
+  catch (x) { err.textContent = x.message; err.hidden = false; $('#clave').select(); }
+});
+$('#salir').addEventListener('click', async () => { try { await llamar('logout', { method: 'POST' }); } catch {} S.creadores = []; S.marcas = []; S.campanas = []; render(); pedirClave(); });
+/* ---------- tabs ---------- */
+function tab(id) {
+  for (const t of $$('.tab')) { const on = t.id === 't-' + id; t.setAttribute('aria-selected', on); $('#' + t.getAttribute('aria-controls')).hidden = !on; }
+  try { history.replaceState(null, '', '#' + id); } catch {}
+}
+for (const t of $$('.tab')) t.addEventListener('click', () => tab(t.id.slice(2)));
+const h0 = location.hash.slice(1); if (['resumen','campanas','marcas','creadores','calc'].includes(h0)) tab(h0);
+
+/* ---------- render ---------- */
+const q = { campanas: '', marcas: '', creadores: '' };
+for (const i of $$('[data-q]')) i.addEventListener('input', () => { q[i.dataset.q] = i.value.toLowerCase(); render(); });
+const chips = (a) => (a || []).map((n) => `<span class="chip">${esc(n)}</span>`).join('');
+const badge = (s) => `<span class="badge ${['Activo','Cliente','Cerrada','Publicada'].includes(s) ? 'badge--ok' : ['Nuevo','Nueva','Propuesta','En conversación'].includes(s) ? 'badge--warn' : ''}">${esc(s || '—')}</span>`;
+const nombreDe = (col, id) => byId(col, id)?.nombre || 'Sin asignar';
+
+function render() {
+  // resumen
+  const act = S.campanas.filter(activa).map((c) => ({ c, k: cuentas(c) }));
+  const sum = (f) => act.reduce((a, x) => a + f(x.k), 0);
+  const kp = [
+    ['Por cobrar a marcas', sum((k) => k.debeMarca), 1],
+    ['Por pagar a creadores', sum((k) => k.debesCreador)],
+    ['Tu comisión total', sum((k) => k.com)],
+    ['Comisión ya cobrada', sum((k) => k.comCobrada)] ];
+  $('#kpis').innerHTML = kp.map(([l, v, a]) => `<div class="kpi${a ? ' kpi--acc' : ''}"><span class="mut">${l}</span><b class="num">${money(v)}</b></div>`).join('');
+  const pend = act.filter((x) => x.k.debeMarca || x.k.debesCreador);
+  $('#pend').innerHTML = pend.length ? pend.map(({ c, k }) => `<li><button data-edit="campanas" data-id="${esc(c.id)}">${esc(nombreDe('marcas', c.marcaId))} × ${esc(nombreDe('creadores', c.creadorId))}<br><span class="mut small">${k.debeMarca ? 'La marca te debe ' + money(k.debeMarca) : ''}${k.debeMarca && k.debesCreador ? ' · ' : ''}${k.debesCreador ? 'Le debes al creador ' + money(k.debesCreador) : ''}</span></button></li>`).join('') : '<li class="mut">Nada pendiente. Cuando confirmes una campaña, aparece aquí.</li>';
+  const cnt = (col, f) => S[col].filter(f).length;
+  $('#base').innerHTML = [
+    ['Creadores activos', cnt('creadores', (x) => x.estado === 'Activo'), `de ${S.creadores.length}`],
+    ['Marcas clientes', cnt('marcas', (x) => x.estado === 'Cliente'), `de ${S.marcas.length}`],
+    ['Campañas en curso', cnt('campanas', (x) => ['Confirmada','Publicada'].includes(x.estado)), `de ${S.campanas.length}`] ]
+    .map(([l, n, d]) => `<li><span>${l}</span><span class="num">${n} <span class="mut small">${d}</span></span></li>`).join('');
+
+  // creadores
+  const fc = S.creadores.filter((x) => !q.creadores || [x.nombre, x.ig, x.tt, x.comuna, ...(x.nichos || [])].join(' ').toLowerCase().includes(q.creadores))
+    .sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0));
+  $('#l-creadores').innerHTML = fc.length ? fc.map((x) => `<button class="card" data-edit="creadores" data-id="${esc(x.id)}">${badge(x.estado)}<h3>${esc(x.nombre)}</h3><span class="mut">${esc([handle(x.ig), x.seguidores ? x.seguidores + ' seguidores' : '', x.comuna].filter(Boolean).join(' · '))}</span><div class="chips">${chips(x.nichos)}</div>${x.tarifa ? `<span class="small mut">Tarifa ref. ${money(x.tarifa)}</span>` : ''}</button>`).join('')
+    : `<div class="empty">${S.creadores.length ? 'Ningún creador coincide con la búsqueda.' : 'Aún no tienes creadores. Pega el mensaje que te llega desde la web con "Pegar de WhatsApp".'}</div>`;
+
+  // marcas
+  const fm = S.marcas.filter((x) => !q.marcas || [x.nombre, x.contacto, x.ig, ...(x.nichos || [])].join(' ').toLowerCase().includes(q.marcas))
+    .sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0));
+  $('#l-marcas').innerHTML = fm.length ? fm.map((x) => { const n = calzan(x, 'creadores').length;
+    return `<button class="card" data-edit="marcas" data-id="${esc(x.id)}">${badge(x.estado)}<h3>${esc(x.nombre)}</h3><span class="mut">${esc([x.contacto, x.presupuesto].filter(Boolean).join(' · '))}</span><div class="chips">${chips(x.nichos)}</div><span class="small">${n ? `${n} creador${n > 1 ? 'es' : ''} calza${n > 1 ? 'n' : ''}` : '<span class="mut">Ningún creador calza todavía</span>'}</span></button>`; }).join('')
+    : `<div class="empty">${S.marcas.length ? 'Ninguna marca coincide con la búsqueda.' : 'Aún no tienes marcas. Pega el registro que te llega por WhatsApp.'}</div>`;
+
+  // campañas
+  const fk = S.campanas.filter((c) => !q.campanas || [nombreDe('marcas', c.marcaId), nombreDe('creadores', c.creadorId), c.titulo].join(' ').toLowerCase().includes(q.campanas))
+    .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+  $('#l-campanas').innerHTML = fk.length ? fk.map((c) => { const k = cuentas(c);
+    return `<button class="card" data-edit="campanas" data-id="${esc(c.id)}">${badge(c.estado)}<h3>${esc(nombreDe('marcas', c.marcaId))} × ${esc(nombreDe('creadores', c.creadorId))}</h3><span class="mut">${esc([c.titulo, fdate(c.fecha)].filter(Boolean).join(' · '))}</span>
+      <div class="money"><span>La marca paga en total</span><span class="num">${money(k.total)}</span><span>Tu comisión (${esc(k.pct)}%)</span><span class="num">${money(k.com)}</span>${k.debeMarca ? `<span>Te debe la marca</span><span class="num">${money(k.debeMarca)}</span>` : ''}${k.debesCreador ? `<span>Le debes al creador</span><span class="num">${money(k.debesCreador)}</span>` : ''}</div></button>`; }).join('')
+    : `<div class="empty">${S.campanas.length ? 'Ninguna campaña coincide con la búsqueda.' : 'Aún no tienes campañas. Ábrela desde una marca para ver qué creadores calzan.'}</div>`;
+}
+function calzan(x, otra) {
+  const mine = x.nichos || [];
+  return S[otra].filter((y) => y.estado !== 'Pausado' && y.estado !== 'Perdida')
+    .map((y) => ({ y, n: (y.nichos || []).filter((v) => mine.includes(v)).length })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n);
+}
+
+/* ---------- editor ---------- */
+const dlg = $('#dlg'), dlgB = $('#dlg-b');
+let ED = null;
+function campo(f, v) {
+  const id = 'f-' + f.k, ph = f.ph ? ` placeholder="${esc(f.ph)}"` : '';
+  if (f.t === 'chips') return `<fieldset class="f"><legend>${f.l}</legend><div class="seg">${NICHOS.map((n) => `<label><input type="checkbox" name="nichos" value="${esc(n)}"${(v || []).includes(n) ? ' checked' : ''}>${esc(n)}</label>`).join('')}</div></fieldset>`;
+  if (f.t === 'select') return `<div class="f"><label for="${id}">${f.l}</label><select id="${id}" name="${f.k}">${f.o.map((o, i) => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(f.ol ? f.ol[i] : (o || 'Sin dato'))}</option>`).join('')}</select></div>`;
+  if (f.t === 'ref') return `<div class="f"><label for="${id}">${f.l}</label><select id="${id}" name="${f.k}"><option value="">Elige…</option>${S[f.ref].slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre))).map((r) => `<option value="${esc(r.id)}"${r.id === v ? ' selected' : ''}>${esc(r.nombre)}</option>`).join('')}</select><p class="err" id="${id}-err" hidden>Elige una opción.</p></div>`;
+  if (f.t === 'area') return `<div class="f"><label for="${id}">${f.l}</label><textarea id="${id}" name="${f.k}">${esc(v)}</textarea></div>`;
+  const type = f.t === 'money' || f.t === 'num' ? 'text' : f.t, mode = f.t === 'money' ? ' inputmode="numeric"' : f.t === 'num' ? ' inputmode="decimal"' : '';
+  const val = f.t === 'money' ? (v ? toInt(v).toLocaleString('es-CL') : '') : (v ?? '');
+  return `<div class="f"><label for="${id}">${f.l}${f.req ? ' *' : ''}</label><input id="${id}" name="${f.k}" type="${type}"${mode}${ph} value="${esc(val)}"${f.t === 'money' ? ' data-money' : ''}>${f.req ? `<p class="err" id="${id}-err" hidden>Este dato es obligatorio.</p>` : ''}</div>`;
+}
+function abrir(col, id, pre) {
+  const sc = SCHEMA[col], row = id ? byId(col, id) : null;
+  const v = row ? { ...row } : { estado: sc.fields.find((f) => f.k === 'estado').o[0], ...(col === 'campanas' ? { modo: 'directo', pct: AJ.pct, fecha: today(), movs: [] } : {}), ...(pre || {}) };
+  ED = { col, id, movs: [...(v.movs || [])] };
+  $('#dlg-h').textContent = (row ? 'Editar ' : 'Nuevo ') + sc.one;
+  const fs = sc.fields.map((f) => campo(f, v[f.k]));
+  // pair short fields two by two
+  let html = '', buf = [];
+  sc.fields.forEach((f, i) => { if (['chips','area'].includes(f.t)) { if (buf.length) { html += `<div class="pair">${buf.join('')}</div>`; buf = []; } html += fs[i]; } else { buf.push(fs[i]); if (buf.length === 2) { html += `<div class="pair">${buf.join('')}</div>`; buf = []; } } });
+  if (buf.length) html += `<div class="pair">${buf.join('')}</div>`;
+  if (col === 'campanas') html += `<div class="calza" id="cam-sum"></div><div><h2 style="font-size:19px">Pagos registrados</h2><div class="movs" id="movs" style="margin-top:10px"></div>
+    <div class="pair" style="margin-top:12px"><div class="f"><label for="m-tipo">Movimiento</label><select id="m-tipo"><option value="cobro">La marca me pagó</option><option value="pago">Le pagué al creador</option></select></div>
+    <div class="f"><label for="m-monto">Monto</label><input id="m-monto" inputmode="numeric" data-money placeholder="$"></div></div>
+    <div class="pair" style="margin-top:12px"><div class="f"><label for="m-fecha">Fecha</label><input id="m-fecha" type="date" value="${today()}"></div><div class="f" style="align-self:end"><button class="btn" type="button" id="m-add">Agregar pago</button></div></div></div>`;
+  if (row && col !== 'campanas') {
+    const otra = col === 'marcas' ? 'creadores' : 'marcas', lista = calzan(row, otra);
+    html += `<div class="calza"><h2 style="font-size:19px">${col === 'marcas' ? 'Creadores que calzan' : 'Marcas que calzan'}</h2>${lista.length ? `<ul>${lista.slice(0, 8).map(({ y, n }) => `<li><span><b style="font-weight:600">${esc(y.nombre)}</b> <span class="mut small">${n} nicho${n > 1 ? 's' : ''} en común${y.seguidores ? ' · ' + esc(y.seguidores) : ''}</span></span><button class="btn" type="button" data-match="${esc(y.id)}">Armar campaña</button></li>`).join('')}</ul>` : `<p class="mut small" style="margin:8px 0 0">Ninguno todavía. Marca sus nichos para que aparezcan.</p>`}</div>`;
+  }
+  dlgB.innerHTML = html;
+  const wa = waLink(v.fono);
+  $('#dlg-foot').innerHTML = `${row ? '<button class="btn btn--danger" type="button" id="del">Borrar</button>' : ''}${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Abrir WhatsApp</a>` : ''}<button class="btn" type="button" data-close>Cancelar</button><button class="btn btn--acc" type="submit" id="ok">Guardar</button>`;
+  if (col === 'campanas') { pintarMovs(); resumenCam(); $('#m-add').addEventListener('click', addMov); }
+  for (const b of $$('[data-match]', dlgB)) b.addEventListener('click', () => { const other = b.dataset.match; dlg.close(); abrir('campanas', null, col === 'marcas' ? { marcaId: id, creadorId: other, tarifa: byId('creadores', other)?.tarifa || 0 } : { creadorId: id, marcaId: other, tarifa: row.tarifa || 0 }); });
+  $('#del')?.addEventListener('click', () => confirmarBorrar(col, id));
+  if (!dlg.open) dlg.showModal();
+  dlgB.scrollTop = 0;
+}
+function leer() {
+  const sc = SCHEMA[ED.col], out = {};
+  for (const f of sc.fields) {
+    if (f.t === 'chips') out.nichos = $$('input[name=nichos]:checked', dlgB).map((i) => i.value);
+    else { const el = $(`[name="${f.k}"]`, dlgB); const v = el ? el.value.trim() : ''; out[f.k] = f.t === 'money' ? toInt(v) : f.t === 'num' ? toNum(v) : v; }
+  }
+  if (ED.col === 'campanas') out.movs = ED.movs;
+  return out;
+}
+function resumenCam() {
+  const k = cuentas({ ...leer(), movs: ED.movs });
+  $('#cam-sum').innerHTML = `<div class="money" style="margin:0"><span>La marca paga en total</span><span class="num">${money(k.total)}</span><span>El creador recibe</span><span class="num">${money(k.tarifa)}${k.inter ? '' : ' <span class="mut small">(se lo paga la marca)</span>'}</span>${k.inter ? '' : `<span>La marca te paga a ti</span><span class="num">${money(k.aCobrar)}</span>`}<span><b style="font-weight:600">Tu comisión</b></span><span class="num"><b style="font-weight:600">${money(k.com)}</b></span><span>Te debe la marca</span><span class="num">${money(k.debeMarca)}</span>${k.inter ? `<span>Le debes al creador</span><span class="num">${money(k.debesCreador)}</span>` : ''}</div>`;
+}
+function pintarMovs() {
+  const el = $('#movs');
+  el.innerHTML = ED.movs.length ? ED.movs.map((m, i) => `<div class="mov"><span>${m.tipo === 'cobro' ? 'La marca me pagó' : 'Le pagué al creador'} <span class="mut small">${esc(fdate(m.fecha))}</span></span><span class="num">${money(m.monto)}</span><button class="btn btn--danger" type="button" data-rm="${i}" aria-label="Quitar este pago">Quitar</button></div>`).join('') : '<p class="mut small" style="margin:0">Sin pagos todavía.</p>';
+  for (const b of $$('[data-rm]', el)) b.addEventListener('click', () => { ED.movs.splice(+b.dataset.rm, 1); pintarMovs(); resumenCam(); });
+}
+function addMov() {
+  const monto = toInt($('#m-monto').value); if (!monto) { $('#m-monto').focus(); return; }
+  ED.movs.push({ tipo: $('#m-tipo').value, monto, fecha: $('#m-fecha').value || today() });
+  $('#m-monto').value = ''; pintarMovs(); resumenCam();
+}
+$('#dlg-f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const sc = SCHEMA[ED.col], data = leer(); let first = null;
+  for (const f of sc.fields.filter((f) => f.req)) { const bad = !data[f.k]; const er = $('#f-' + f.k + '-err', dlgB); if (er) er.hidden = !bad; if (bad && !first) first = $('#f-' + f.k, dlgB); }
+  if (first) { first.focus(); return; }
+  if (data.ig) data.ig = handle(data.ig); if (data.tt) data.tt = handle(data.tt);
+  const ok = $('#ok'); ok.disabled = true;
+  try { await guardar(ED.col, ED.id, data); if (ED.col === 'campanas' && data.pct && data.pct !== AJ.pct) { AJ.pct = data.pct; llamar('doc/ajustes/general', { method: 'PUT', body: JSON.stringify({ pct: data.pct }) }).catch(() => {}); } dlg.close(); }
+  catch { ok.disabled = false; }
+});
+function confirmarBorrar(col, id) {
+  $('#dlg-foot').innerHTML = `<span style="margin-right:auto;align-self:center">¿Borrar este registro? No se puede deshacer.</span><button class="btn" type="button" id="no">No</button><button class="btn btn--acc" type="button" id="si">Sí, borrar</button>`;
+  $('#no').addEventListener('click', () => abrir(col, id));
+  $('#si').addEventListener('click', async () => { await borrar(col, id); dlg.close(); });
+}
+dlg.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) dlg.close(); });
+dlg.addEventListener('input', (e) => { if (e.target.matches('[data-money]')) { const n = toInt(e.target.value); e.target.value = n ? n.toLocaleString('es-CL') : ''; } if (ED?.col === 'campanas' && $('#cam-sum')) resumenCam(); });
+dlg.addEventListener('change', () => { if (ED?.col === 'campanas' && $('#cam-sum')) resumenCam(); });
+document.addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-edit]'); if (ed) { abrir(ed.dataset.edit, ed.dataset.id); return; }
+  const nw = e.target.closest('[data-new]'); if (nw) { abrir(nw.dataset.new); return; }
+  if (e.target.closest('[data-paste]')) pegar();
+});
+
+/* ---------- paste a WhatsApp brief from the website ---------- */
+function pegar() {
+  ED = null;
+  $('#dlg-h').textContent = 'Pegar registro de WhatsApp';
+  dlgB.innerHTML = `<p class="mut" style="margin:0">Copia el mensaje completo que te llegó desde la web (de una marca o de un creador) y pégalo aquí. Se llenan los datos solos.</p><div class="f"><label for="p-txt">Mensaje</label><textarea id="p-txt" style="min-height:220px" placeholder="Hola CollabCupido, quiero registrar mi marca…"></textarea></div><p class="err" id="p-err" hidden>No reconocí el formato. Revisa que sea el mensaje completo que genera la web.</p>`;
+  $('#dlg-foot').innerHTML = `<button class="btn" type="button" data-close>Cancelar</button><button class="btn btn--acc" type="button" id="p-go">Leer mensaje</button>`;
+  $('#p-go').addEventListener('click', () => {
+    const txt = $('#p-txt').value, kv = {};
+    for (const line of txt.split(/\r?\n/)) { const m = line.match(/^\s*([^:]{2,40}):\s*(.*)$/); if (m) { const v = m[2].trim(); kv[m[1].trim().toLowerCase()] = v === '-' ? '' : v; } }
+    if ('marca' in kv) {
+      dlg.close(); abrir('marcas', null, { nombre: kv['marca'], contacto: kv['contacto'], email: kv['email'], ig: handle(kv['instagram']), nichos: nichosDe(kv['nicho']), objetivo: kv['objetivo'], tipo: kv['tipo de creador'], presupuesto: kv['presupuesto'], notas: kv['mensaje'] });
+    } else if ('nombre' in kv && ('instagram' in kv || 'seguidores' in kv)) {
+      const seg = SEG.find((s) => s === String(kv['seguidores'] || '').toLowerCase()) || '';
+      dlg.close(); abrir('creadores', null, { nombre: kv['nombre'], ig: handle(kv['instagram']), tt: handle(kv['tiktok']), comuna: kv['comuna o ciudad'], nichos: nichosDe(kv['nicho']), seguidores: seg, notas: kv['sobre mi contenido'] });
+    } else $('#p-err').hidden = false;
+  });
+  if (!dlg.open) dlg.showModal();
+}
+
+/* ---------- calculator ---------- */
+function calc() {
+  const f = $('#calc'), base = f.base.value, modo = f.modo.value, bol = f.bol.value === 'si';
+  const monto = toInt($('#c-monto').value), p = toNum($('#c-pct').value) / 100, r = bol ? toNum($('#c-ret').value) / 100 : 0;
+  $('#c-monto-l').textContent = base === 'tarifa' ? 'Tarifa del creador' : 'Presupuesto total de la marca';
+  const tarifa = base === 'tarifa' ? monto : Math.round(monto / (1 + p)), com = base === 'tarifa' ? Math.round(monto * p) : monto - tarifa;
+  const total = tarifa + com, facturas = modo === 'directo' ? com : total, ret = Math.round(facturas * r);
+  const teTransfiere = facturas - ret, pagasCreador = modo === 'directo' ? 0 : tarifa, tuyo = teTransfiere - pagasCreador;
+  $('#c-ret').closest('.f').hidden = !bol;
+  $('#r-tuyo').textContent = money(tuyo);
+  const rows = [['La marca paga en total', total], ['El creador recibe', tarifa], ['Tu comisión bruta', com]];
+  if (modo === 'intermedio') rows.push(['Te transfiere la marca', teTransfiere], ['Le pagas al creador', pagasCreador]);
+  else rows.push(['La marca te paga a ti', teTransfiere]);
+  if (bol) rows.push(['Retención de la boleta', -ret]);
+  $('#r-dl').innerHTML = rows.map(([l, v]) => `<dt>${l}</dt><dd class="num">${v < 0 ? '−' + money(-v) : money(v)}</dd>`).join('');
+  $('#r-tip').textContent = bol && modo === 'intermedio'
+    ? 'Ojo: si todo pasa por ti, la boleta es por el total y la retención se aplica también a la plata del creador. Por eso conviene que la marca le pague directo.'
+    : bol ? 'La retención no se pierde: es un pago adelantado de impuestos que se considera en tu declaración de renta anual.'
+    : 'Cuando emitas boletas de honorarios, marca "Sí, con retención" para ver cuánto te llega de verdad.';
+}
+$('#calc').addEventListener('input', (e) => { if (e.target.id === 'c-monto') { const n = toInt(e.target.value); e.target.value = n ? n.toLocaleString('es-CL') : ''; } calc(); });
+$('#calc').addEventListener('change', calc);
+calc(); render(); cargar();
+}
+</script>
+</body>
+</html>
