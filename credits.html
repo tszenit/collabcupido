@@ -128,7 +128,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Tu próxima campaña parte con un registro</h2>
-        <p>Dos minutos de formulario y te escribimos por WhatsApp con creadores para tu marca.</p>
+        <p>Dos minutos de formulario y te respondemos por Instagram con creadores para tu marca.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#registro">Registrar mi marca<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -139,8 +139,8 @@
           <p class="footer__lede">Agencia de influencers para marcas en Santiago.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Agencia</h3><ul><li><a href="#como-funciona">Pasos</a></li><li><a href="#nichos">Nichos</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Creadores</h3><ul><li><a href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20soy%20creador%20de%20contenido%20y%20quiero%20postular." target="_blank" rel="noopener">Postular</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/56974345004?text=Hola%20CollabCupido%2C%20quiero%20informaci%C3%B3n%20para%20mi%20marca." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/collabcupido" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Creadores</h3><ul><li><a href="https://ig.me/m/collabcupido" target="_blank" rel="noopener">Postular</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="mailto:contacto@collabcupido.cl">contacto@collabcupido.cl</a></li><li><a href="https://www.instagram.com/collabcupido" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 CollabCupido. El contenido pagado se publica identificado como publicidad.</span>
@@ -154,7 +154,7 @@
   <a class="btn btn--primary" href="#registro">Registrar mi marca</a>
 </nav>
 
-<!-- the live match card and the WhatsApp brief: reads the fields, writes one sentence, fills the message -->
+<!-- the live match card and the brief: reads the fields, writes one sentence, copies the message for the Instagram DM -->
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -201,7 +201,7 @@
     const nOk = picked('nichos').length > 0; $('#f-nicho-err').hidden = nOk; if (!nOk) { bad++; first ??= $('[data-group="nichos"] input'); }
     const status = $('[data-reg-status]', sec);
     if (bad) { e.preventDefault(); status.textContent = bad === 1 ? 'Falta 1 dato para enviar.' : `Faltan ${bad} datos para enviar.`; first.focus(); return; }
-    status.textContent = 'Abriendo WhatsApp con tu registro.';
+    status.textContent = 'Se abre Instagram: cuéntanos tu marca por mensaje directo.';
   });
   update();
 })();
