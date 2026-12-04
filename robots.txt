@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /panel
+
+Sitemap: https://collabcupido.cl/sitemap.xml

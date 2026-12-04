@@ -4,7 +4,7 @@
   "name": "collabcupido",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
-  "assets": { "directory": ".", "binding": "ASSETS" },
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "404-page" },
   "durable_objects": { "bindings": [{ "name": "PANEL", "class_name": "PanelStore" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PanelStore"] }],
   "observability": { "enabled": true }
